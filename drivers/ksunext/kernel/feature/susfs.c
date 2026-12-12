@@ -15,6 +15,9 @@
 
 extern struct work_struct susfs_extra_works;
 
+/* Forward declaration for the KernelSU preinit hook parameter. */
+struct user_arg_ptr;
+
 void ksu_susfs_init(void)
 {
 	pr_info("susfs: init\n");
