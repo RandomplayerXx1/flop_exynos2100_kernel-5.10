@@ -12,6 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+
     steps:
       - name: Free runner disk space
         run: |
@@ -24,6 +25,9 @@ jobs:
           ref: floppy-rebound
           fetch-depth: 1
           lfs: false
+
+      - name: Prepare toolchain workspace
+        run: mkdir -p ../toolchains
 
       - name: Build kernel with KernelSU-Next
         env:
