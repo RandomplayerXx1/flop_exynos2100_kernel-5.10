@@ -1,0 +1,42 @@
+
+name: Build FloppyKernel 5.10 (S21 family)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /usr/local/share/boost /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Check out kernel source
+        uses: actions/checkout@v4
+        with:
+          ref: floppy-rebound
+          fetch-depth: 1
+          lfs: false
+
+      - name: Build kernel with KernelSU-Next
+        env:
+          DO_TAR: "0"
+          DO_ZIP: "1"
+          USE_CCACHE: "0"
+        run: |
+          bash kernel_build/ckbuild.sh exynos2100 k
+
+      - name: Upload flashable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: FloppyKernel-5.10-KernelSU-Next-t2s-build
+          path: kernel_build/Floppy_*KSUNext*.zip
+          if-no-files-found: error
+          retention-days: 7
