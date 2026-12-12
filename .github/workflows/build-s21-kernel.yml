@@ -31,6 +31,7 @@ jobs:
 
       - name: Build kernel with KernelSU-Next
         env:
+          CLANG_TYPE: aosp-r510928
           DO_TAR: "0"
           DO_ZIP: "1"
           USE_CCACHE: "0"
